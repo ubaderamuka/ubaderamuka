@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UBADE RAMUKA | Studio Dizajni Kreativ</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Funksioni për ndërrimin e temës
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('dark-theme');
+            const isDark = body.classList.contains('dark-theme');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            
+            // Ndërrimi i ikonave
+            const icon = document.getElementById('theme-icon');
+            if (isDark) {
+                icon.classList.replace('fa-sun', 'fa-moon');
+            } else {
+                icon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+
+        // Ngarkimi i temës së ruajtur
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            const icon = document.getElementById('theme-icon');
+            
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+                if (icon) icon.classList.add('fa-moon');
+            } else {
+                if (icon) icon.classList.add('fa-sun');
+            }
+        });
+    </script>
+</head>
+<body>
+
+    <header class="navbar">
+        <h1 class="logo">UBADE RAMUKA.</h1>
+        <nav class="nav-links">
+            <a href="#home">Kryefaqja</a>
+            <a href="#portfolio">Portofoli</a>
+            <a href="#services">Shërbimet</a>
+            <a href="#contact">Kontakti</a>
+        </nav>
+        
+        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Light/Dark Theme">
+            <i id="theme-icon" class="fas"></i> 
+        </button>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <span class="tagline">GRAFIK DIZAJNER KREATIV</span>
+                <h2>Krijimi i identitetit vizual me ndikim.</h2>
+                <p>Jam Ubade Ramuka, një dizajner me përvojë i fokusuar në brandim modern, UI/UX dhe marketing vizual. Punoj me koncepte që sfidojnë të zakonshmen.</p>
+                <div class="hero-actions">
+                    <a href="#portfolio" class="cta-button">Shiko Punët</a>
+                    <a href="#contact" class="contact-link">Kontakto Tani</a>
+                </div>
+            </div>
+            <div class="hero-graphic">
+                
+            </div>
+        </section>
+        
+        <section id="portfolio" class="portfolio">
+            <h2>Puna e Fundit</h2>
+            <div class="gallery">
+                <div class="project-card">
+                    <h3>Branding Kompleks</h3>
+                    <p>Zhvillimi i identitetit të plotë vizual.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Web & Mobile UI/UX</h3>
+                    <p>Dizajnim i ndërfaqeve funksionale.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Ilustrime Dixhitale</h3>
+                    <p>Krijimi i artit editorial dhe abstrakt.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services">
+            <h2>Shërbimet Kryesore</h2>
+            <div class="service-list">
+                <div class="service-item">
+                    <i class="fas fa-palette icon-service"></i>
+                    <h4>Brand Identity</h4>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-desktop icon-service"></i>
+                    <h4>Web/App Design</h4>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-camera icon-service"></i>
+                    <h4>Art Direction</h4>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <h2>Një Projekt i Ri?</h2>
+            <p class="contact-pitch">Jam i gatshëm të diskutoj vizionin tuaj dhe ta shndërroj në një realitet vizual të fuqishëm.</p>
+            <div class="contact-details">
+                <p><i class="fas fa-envelope icon"></i> <a href="mailto:ubade.ramuka@example.com">ubade.ramuka@example.com</a></p>
+                <p><i class="fas fa-phone-alt icon"></i> <a href="tel:+38344123456">+383 44 123 456</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="social-links">
+            <a href="#" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" target="_blank" title="Behance"><i class="fab fa-behance"></i></a>
+        </div>
+        <p class="copyright">&copy; 2025 UBADE RAMUKA. Të gjitha të drejtat të rezervuara.</p>
+    </footer>
+
+</body>
+</html>

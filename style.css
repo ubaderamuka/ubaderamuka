@@ -1,0 +1,290 @@
+/*
+ * ----------------------------------------------------
+ * 1. Përcaktimi i Variablave të Temës (Minimaliste & Premium)
+ * ----------------------------------------------------
+ */
+
+:root {
+    /* Tema LIGHT (Default) */
+    --primary-color: #ff6b6b;        /* Aksent Portokalli/Coral - Ngjyrë e ngrohtë kreative */
+    --text-color: #343a40;           /* Teksti pothuajse i zi (i butë) */
+    --background-color: #fcfcfc;     /* Sfondi Ultra i lehtë */
+    --card-background: #ffffff;      /* Sfondi i kartave */
+    --secondary-text: #6c757d;       /* Tekst sekondar/i zbehtë */
+    --border-color: #e9ecef;         /* Vijë ndarëse diskrete */
+    --shadow-light: 0 4px 10px rgba(0, 0, 0, 0.05);
+    --font-family-base: 'Inter', sans-serif;
+}
+
+.dark-theme {
+    /* Tema DARK (E thellë dhe elegante) */
+    --primary-color: #ffa07a;        /* Aksent Coral i ndritshëm */
+    --text-color: #f8f9fa;           /* Teksti i lehtë */
+    --background-color: #1a1a1a;     /* Sfondi i thellë, gri i errët */
+    --card-background: #2b2b2b;      /* Sfondi i kartave pak më i lehtë se sfondi */
+    --secondary-text: #adb5bd;       /* Tekst sekondar i lehtë */
+    --border-color: #3a3a3a;         /* Vijë ndarëse e errët */
+    --shadow-light: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+
+/*
+ * ----------------------------------------------------
+ * 2. Stilizimi Global dhe Tipografia
+ * ----------------------------------------------------
+ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-base);
+    line-height: 1.6;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.6s ease, color 0.6s ease;
+    padding: 0;
+    margin: 0;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--text-color);
+}
+
+/* ----------------------------------------------------
+ * 3. Navigimi Modern
+ * ----------------------------------------------------
+ */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 6%; /* Më shumë hapësirë laterale */
+    background-color: var(--card-background);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.7rem;
+    font-weight: 900; 
+    color: var(--primary-color);
+    letter-spacing: -1px;
+}
+
+.nav-links a {
+    color: var(--secondary-text);
+    margin: 0 1rem;
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: var(--text-color);
+}
+
+/* Butoni Light/Dark Mode */
+#theme-toggle {
+    background: none;
+    color: var(--primary-color);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#theme-toggle:hover {
+    background-color: var(--primary-color);
+    color: var(--card-background);
+    border-color: var(--primary-color);
+}
+
+
+/* ----------------------------------------------------
+ * 4. Seksioni HERO - Dramatik
+ * ----------------------------------------------------
+ */
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.tagline {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--secondary-text);
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.hero-content h2 {
+    font-size: 3.8rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+}
+
+.hero-content p {
+    color: var(--secondary-text);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.cta-button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem 2.5rem;
+    border-radius: 5px;
+    font-weight: 700;
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.cta-button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    color: white; /* Mos e ndrysho ngjyrën e tekstit në hover */
+}
+
+.contact-link {
+    color: var(--secondary-text);
+    font-weight: 500;
+}
+
+.contact-link:hover {
+    color: var(--primary-color);
+}
+
+/* ----------------------------------------------------
+ * 5. SEKSIONET & PORTOFOLI (Kartat me Hije)
+ * ----------------------------------------------------
+ */
+section {
+    padding: 7rem 6%;
+    border-top: 1px solid var(--border-color);
+}
+
+section h2 {
+    text-align: center;
+    margin-bottom: 4rem;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--text-color);
+}
+
+.gallery, .service-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.project-card, .service-item {
+    background-color: var(--card-background);
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15); /* Hije më e fortë në hover */
+}
+
+.dark-theme .project-card:hover {
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.8);
+}
+
+.project-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.project-card p {
+    color: var(--secondary-text);
+}
+
+.service-item .icon-service {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+.service-item h4 {
+    font-weight: 700;
+}
+
+/* ----------------------------------------------------
+ * 6. Seksioni KONTAKTI & FOOTER
+ * ----------------------------------------------------
+ */
+.contact {
+    text-align: center;
+    border-bottom: 1px solid var(--border-color); /* Shtojmë vijë ndarëse edhe poshtë */
+}
+
+.contact-pitch {
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+    color: var(--secondary-text);
+}
+
+.contact-details p {
+    margin: 1rem 0;
+    font-size: 1.1rem;
+}
+
+.contact-details .icon {
+    color: var(--primary-color);
+    margin-right: 15px;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 6%;
+    background-color: var(--card-background);
+    color: var(--secondary-text);
+    font-size: 0.9rem;
+}
+
+.social-links a {
+    color: var(--secondary-text);
+    font-size: 1.3rem;
+    margin-right: 20px;
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+}
